@@ -1,0 +1,184 @@
+<Window
+    x:Class="HutaoIslandLauncher.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:HutaoIslandLauncher"
+    Title="Hutao Island Launcher"
+    Width="720"
+    Height="780"
+    MinWidth="560"
+    MinHeight="480"
+    Icon="/App.ico"
+    WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Margin="24,16,24,0" Style="{StaticResource Card}">
+            <DockPanel Margin="0,8">
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                    <Button Margin="12,0,8,0" Command="{Binding BrowseCommand}" Content="选择游戏"/>
+                    <Button Command="{Binding ImportCommand}" Content="导入模块"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock FontWeight="SemiBold" Text="{Binding GameStatus}" TextWrapping="Wrap"/>
+                    <TextBlock
+                        Margin="0,2,0,0"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding Settings.GamePath}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="{Binding Settings.GamePath}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="24,12,24,16">
+            <Button
+                DockPanel.Dock="Right"
+                MinWidth="140"
+                Height="40"
+                Command="{Binding LaunchCommand}"
+                Content="启动游戏"
+                Style="{DynamicResource AccentButtonStyle}"/>
+            <TextBlock
+                Margin="2,0,16,0"
+                VerticalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{Binding Status}"
+                TextWrapping="Wrap"/>
+        </DockPanel>
+
+        <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,0,24,8">
+                <TextBlock Style="{StaticResource GroupTitle}" Text="帧率与视野"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <local:OptionRow Header="解锁帧率" Description="请在游戏内关闭「垂直同步」">
+                            <CheckBox IsChecked="{Binding Settings.EnableTargetFps}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="目标帧率" IsEnabled="{Binding Settings.EnableTargetFps}">
+                            <TextBox Width="90" Text="{Binding Settings.TargetFps}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="后台限帧" Description="切到其他应用时使用后台目标帧率" IsEnabled="{Binding Settings.EnableTargetFps}">
+                            <CheckBox IsChecked="{Binding Settings.EnableBackgroundFps}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="后台目标帧率" IsEnabled="{Binding Settings.EnableBackgroundFps}">
+                            <TextBox Width="90" Text="{Binding Settings.BackgroundFps}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="调整视野">
+                            <CheckBox IsChecked="{Binding Settings.EnableFieldOfView}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="视野" Description="默认 45，最大 100" IsEnabled="{Binding Settings.EnableFieldOfView}">
+                            <TextBox Width="90" Text="{Binding Settings.FieldOfView}"/>
+                        </local:OptionRow>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource GroupTitle}" Text="画面"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <local:OptionRow Header="移除迷雾" Description="移除光照渲染中的迷雾">
+                            <CheckBox IsChecked="{Binding Settings.DisableFog}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="反角色虚化">
+                            <CheckBox IsChecked="{Binding Settings.DisablePlayerPerspective}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="移除水下马赛克">
+                            <CheckBox IsChecked="{Binding Settings.DisablePlayerDiveMosaic}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="隐藏草地">
+                            <CheckBox IsChecked="{Binding Settings.HideGrass}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="移除元素爆发镜头特写">
+                            <CheckBox IsChecked="{Binding Settings.DisableEventCameraMove}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="移除战斗伤害跳字">
+                            <CheckBox IsChecked="{Binding Settings.DisableShowDamageText}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource GroupTitle}" Text="行为"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <local:OptionRow Header="关闭地图横幅" Description="移除地图界面左上角的任务提示">
+                            <CheckBox IsChecked="{Binding Settings.HideQuestBanner}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="移除队伍配置进度条" Description="移除打开队伍配置界面时显示的进度条">
+                            <CheckBox IsChecked="{Binding Settings.RemoveOpenTeamProgress}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="移除调整时间动画" Description="移除点击确定后时间缓慢变化的动画">
+                            <CheckBox IsChecked="{Binding Settings.EnableInLevelClockPageSpeedUp}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="使用触摸输入" Description="启动游戏时生效，修改后需要重启游戏">
+                            <CheckBox IsChecked="{Binding Settings.UsingTouchScreen}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="手柄热切换" Description="随时自动切换键鼠和手柄输入">
+                            <CheckBox IsChecked="{Binding Settings.GamepadHotSwitch}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="凯瑟琳重定向" Description="从冒险之证直接打开每日委托的奖励确认弹窗">
+                            <CheckBox IsChecked="{Binding Settings.RedirectCatherine}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="重定向合成" Description="点击物品的可合成数量时直接打开合成页面">
+                            <CheckBox IsChecked="{Binding Settings.RedirectCombineEntry}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="合成台快捷键" Description="点击输入框后按键设置，按 Esc 清除；无法在幽境危战使用">
+                            <local:HotkeyBox Width="90" VirtualKey="{Binding Settings.CombineHotkey}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="允许在秘境中打开地图">
+                            <CheckBox IsChecked="{Binding Settings.WeakMapCheck}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="旧版派蒙菜单" Description="恢复“千星商城”和“人气奇域”在派蒙菜单的位置">
+                            <CheckBox IsChecked="{Binding Settings.LegacyPaimonMenu}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="显示派蒙">
+                            <CheckBox IsChecked="{Binding Settings.DisplayPaimon}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="调试模式">
+                            <CheckBox IsChecked="{Binding Settings.DebugMode}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource GroupTitle}" Text="秘境奖励可用的树脂"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <local:OptionRow Header="原粹树脂">
+                            <CheckBox IsChecked="{Binding Settings.AllowOriginalResin}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="原石">
+                            <CheckBox IsChecked="{Binding Settings.AllowPrimogem}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="脆弱树脂">
+                            <CheckBox IsChecked="{Binding Settings.AllowFragileResin}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="须臾树脂">
+                            <CheckBox IsChecked="{Binding Settings.AllowTransientResin}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="浓缩树脂">
+                            <CheckBox IsChecked="{Binding Settings.AllowCondensedResin}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource GroupTitle}" Text="启动参数"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <local:OptionRow Header="自定义窗口" Description="关闭时使用游戏内的显示设置">
+                            <CheckBox IsChecked="{Binding Settings.UseWindowArguments}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="全屏" IsEnabled="{Binding Settings.UseWindowArguments}">
+                            <CheckBox IsChecked="{Binding Settings.IsFullScreen}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="无边框窗口" IsEnabled="{Binding Settings.UseWindowArguments}">
+                            <CheckBox IsChecked="{Binding Settings.IsBorderless}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="宽度" IsEnabled="{Binding Settings.UseWindowArguments}">
+                            <TextBox Width="90" Text="{Binding Settings.ScreenWidth}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="高度" IsEnabled="{Binding Settings.UseWindowArguments}">
+                            <TextBox Width="90" Text="{Binding Settings.ScreenHeight}"/>
+                        </local:OptionRow>
+                        <local:OptionRow Header="附加参数" Description="原样附加到游戏命令行">
+                            <TextBox Width="260" Text="{Binding Settings.ExtraArguments}"/>
+                        </local:OptionRow>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
