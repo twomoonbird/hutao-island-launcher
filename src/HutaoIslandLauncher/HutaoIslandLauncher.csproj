@@ -38,7 +38,6 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Snap.Hutao.Remastered.Native" Version="1.6.0" />
     <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
   </ItemGroup>
 

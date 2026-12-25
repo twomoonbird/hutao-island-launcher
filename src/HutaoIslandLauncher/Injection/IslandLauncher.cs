@@ -7,7 +7,6 @@ using Snap.Hutao.Remastered.Service.Game.Island;
 using System.Diagnostics;
 using System.IO;
 using System.IO.MemoryMappedFiles;
-using System.Net.Http;
 
 namespace HutaoIslandLauncher.Injection;
 
@@ -130,17 +129,10 @@ internal sealed class IslandLauncher
         try
         {
             int badStateCount = 0;
-            uint verifiedUid = 0;
             using PeriodicTimer timer = new(TimeSpan.FromMilliseconds(500));
             while (await timer.WaitForNextTickAsync().ConfigureAwait(false) && !process.HasExited)
             {
                 IslandEnvironmentView view = Update(environment, process.Id);
-                if (view.Uid is not 0 && view.Uid != verifiedUid)
-                {
-                    verifiedUid = view.Uid;
-                    await VerifyAccountAsync(view.Uid).ConfigureAwait(false);
-                }
-
                 if (view.State is IslandState.None or IslandState.Stopped)
                 {
                     if (++badStateCount >= MaxBadStateCount && !process.HasExited)
@@ -162,25 +154,6 @@ internal sealed class IslandLauncher
         {
             Kill(process);
             throw;
-        }
-    }
-
-    private async Task VerifyAccountAsync(uint uid)
-    {
-        string? rejection;
-        try
-        {
-            rejection = await AccountEligibility.GetRejectionAsync(uid, CancellationToken.None).ConfigureAwait(false);
-        }
-        catch (HttpRequestException)
-        {
-            status.Report("暂时无法连接账户检查服务，本次检查未完成，游戏将继续运行");
-            return;
-        }
-
-        if (rejection is not null)
-        {
-            throw new LauncherException($"账户检查未通过，游戏已关闭：{rejection}");
         }
     }
 
