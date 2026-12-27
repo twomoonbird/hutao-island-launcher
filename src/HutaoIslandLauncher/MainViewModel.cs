@@ -107,6 +107,16 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
+    [RelayCommand]
+    private void BrowseBetterGi()
+    {
+        OpenFileDialog dialog = new() { Title = "选择 BetterGI 程序", Filter = "可执行文件|*.exe" };
+        if (dialog.ShowDialog() is true)
+        {
+            Settings.BetterGiPath = dialog.FileName;
+        }
+    }
+
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private void Import()
     {

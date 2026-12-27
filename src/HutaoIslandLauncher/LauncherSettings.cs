@@ -14,6 +14,12 @@ public sealed partial class LauncherSettings : ObservableObject
     [ObservableProperty]
     public partial string GamePath { get; set; } = string.Empty;
 
+    [ObservableProperty]
+    public partial bool AutoStartBetterGi { get; set; }
+
+    [ObservableProperty]
+    public partial string BetterGiPath { get; set; } = string.Empty;
+
     // Command line
     [ObservableProperty]
     public partial bool UseWindowArguments { get; set; }

@@ -178,6 +178,20 @@
                         </local:OptionRow>
                     </StackPanel>
                 </Border>
+                <TextBlock Style="{StaticResource GroupTitle}" Text="BetterGI 联动"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <local:OptionRow Header="启动游戏时自动启动 BetterGI（BGI）" Description="下次启动游戏时生效。仅选择可信程序，它将以管理员权限运行。">
+                            <CheckBox IsChecked="{Binding Settings.AutoStartBetterGi}" Style="{StaticResource Switch}"/>
+                        </local:OptionRow>
+                        <DockPanel Margin="0,4,0,8" IsEnabled="{Binding Settings.AutoStartBetterGi}">
+                            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Command="{Binding BrowseBetterGiCommand}" Content="浏览…"/>
+                            <TextBox AutomationProperties.Name="BetterGI 程序路径" Text="{Binding Settings.BetterGiPath, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DockPanel>
+                        <TextBlock Margin="0,0,0,6" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Text="填写 .exe 的完整路径，清空后使用系统注册的 bettergi://start 协议。" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </ScrollViewer>
     </DockPanel>

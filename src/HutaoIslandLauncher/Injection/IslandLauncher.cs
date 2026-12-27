@@ -49,9 +49,10 @@ internal sealed class IslandLauncher
             IslandEnvironmentWriter.Initialize((IslandEnvironment*)environment, settings, game.IsOversea);
         }
 
+        string? betterGiPath = settings.AutoStartBetterGi ? settings.BetterGiPath ?? string.Empty : null;
         using Process process = StartInjected(game, store);
         status.Report("游戏已启动，修改选项会实时生效");
-        await MonitorAsync(process, environment).ConfigureAwait(false);
+        await MonitorAsync(process, environment, betterGiPath).ConfigureAwait(false);
     }
 
     /// <summary>Reconnects to a game that was started with the module before this launcher was closed.</summary>
@@ -124,8 +125,9 @@ internal sealed class IslandLauncher
         }
     }
 
-    private async Task MonitorAsync(Process process, nint environment)
+    private async Task MonitorAsync(Process process, nint environment, string? betterGiPath = null)
     {
+        using CancellationTokenSource? gameLifetime = betterGiPath is null ? null : new();
         try
         {
             int badStateCount = 0;
@@ -148,12 +150,25 @@ internal sealed class IslandLauncher
                 {
                     throw new LauncherException("注入模块与启动器版本不匹配，游戏已关闭。请更新启动器。");
                 }
+
+                if (view.State is IslandState.Started && betterGiPath is { } path)
+                {
+                    // Window polling and shell activation must never delay the module heartbeat.
+                    int gameId = process.Id;
+                    CancellationToken token = gameLifetime!.Token;
+                    _ = Task.Run(() => BetterGiLauncher.StartAsync(gameId, path, status, token), token);
+                    betterGiPath = null;
+                }
             }
         }
         catch
         {
             Kill(process);
             throw;
+        }
+        finally
+        {
+            gameLifetime?.Cancel();
         }
     }
 
